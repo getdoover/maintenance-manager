@@ -14,8 +14,7 @@ def test_import_app():
 def test_config():
     from dashboard.app_config import MaintenanceDashboardConfig
 
-    config = MaintenanceDashboardConfig()
-    assert isinstance(config.to_dict(), dict)
+    assert isinstance(MaintenanceDashboardConfig.to_schema(), dict)
 
 def test_ui():
     from processor.app_ui import MaintenanceManagerUI
