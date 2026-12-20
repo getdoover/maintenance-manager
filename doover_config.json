@@ -186,7 +186,9 @@
         "build_args": null,
         "ui_schema": {
             "displayString": "$config.app().APP_DISPLAY_NAME",
-            "hidden": "$config.app().hidden:boolean:false:boolean:false",
+            "hidden": "$config.app().interpreter_hidden:boolean:false",
+            "fullWidth": "$config.app().interpreter_full_width:boolean:false",
+            "hideHeader": "$config.app().interpreter_hide_header:boolean:false",
             "position": "$config.app().dv_app_position:number:100",
             "icon": null,
             "colour": null,
@@ -391,7 +393,6 @@
                             "units": "hrs",
                             "icon": "clock",
                             "currentValue": "$cmds.app().set_machine_hours",
-                            "appKey": "$config.app().APP_KEY",
                             "requiresConfirm": true
                         },
                         "set_odometer": {
@@ -403,7 +404,6 @@
                             "units": "km",
                             "icon": "road",
                             "currentValue": "$cmds.app().set_odometer",
-                            "appKey": "$config.app().APP_KEY",
                             "requiresConfirm": true
                         },
                         "LogServiceWidget": {
@@ -569,6 +569,20 @@
                             "description": "Permission will be given for all devices in this organisation. This is a very far-reaching permission to grant!",
                             "default": false,
                             "x-position": 4
+                        },
+                        "dd_permissions": {
+                            "title": "Data Permissions",
+                            "x-name": "dd_permissions",
+                            "x-hidden": true,
+                            "format": "dd_permissions",
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "x-required": false,
+                            "description": "Permissions granted on each device this app has access to. Leave empty to grant all permissions. Set to 0 to grant none \u2014 for an app that only needs the device map, not access to the devices.",
+                            "default": null,
+                            "x-position": 5
                         }
                     },
                     "additionalElements": true,
@@ -590,7 +604,9 @@
         "id": 152315649572528899,
         "ui_schema": {
             "displayString": "$config.app().APP_DISPLAY_NAME",
-            "hidden": "$config.app().hidden:boolean:false:boolean:false",
+            "hidden": "$config.app().interpreter_hidden:boolean:false",
+            "fullWidth": "$config.app().interpreter_full_width:boolean:false",
+            "hideHeader": "$config.app().interpreter_hide_header:boolean:false",
             "position": "$config.app().dv_app_position:number:100",
             "icon": null,
             "colour": null,

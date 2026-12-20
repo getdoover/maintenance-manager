@@ -5,7 +5,11 @@ import time
 from datetime import datetime, timedelta, timezone
 
 from pydoover.processor.application import Application
-from pydoover.models import MessageCreateEvent, AggregateUpdateEvent
+from pydoover.models import (
+    AggregateUpdateEvent,
+    MessageCreateEvent,
+    NotificationSeverity,
+)
 from pydoover import ui, rpc
 
 from .app_config import MaintenanceManagerConfig
@@ -278,18 +282,17 @@ class MaintenanceManagerApplication(Application):
         except (KeyError, TypeError):
             device_name = "Unknown device"
 
-        message = (
-            f"{device_name} is due for a service in {int(days_till_service_due)} days"
-        )
+        days = int(days_till_service_due)
+        if days < 0:
+            message = f"{device_name} is overdue for a service by {-days} days"
+        else:
+            message = f"{device_name} is due for a service in {days} days"
 
         log.info(f"Sending service notification: {message}")
-        await self.api.create_message(
-            "notifications",
-            {
-                "severity": "warning",
-                "topic": "service_due",
-                "message": message,
-            },
+        await self.send_notification(
+            message,
+            severity=NotificationSeverity.Warn,
+            event="service_due",
         )
         await self.tags.service_notification_sent.set(True)
 
