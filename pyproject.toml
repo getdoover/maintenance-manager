@@ -5,7 +5,7 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "pydoover==1.0.0a3",
+    "pydoover>=1.18.9",
 ]
 
 [project.scripts]
@@ -30,5 +30,3 @@ dev = [
 [tool.hatch.build.targets.wheel]
 packages = ["src/processor", "src/dashboard"]
 
-[tool.uv.sources]
-pydoover = { git = "https://github.com/getdoover/pydoover" }
